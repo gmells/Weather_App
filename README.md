@@ -14,7 +14,7 @@ https://github.com/user-attachments/assets/3a736e67-f060-45bf-861e-a51e59a06b10
 
 ## <a name="tech-stack">:gear: Tech Stack</a>
 
-- React.js
+- React.js + Vite
 - Service Workers
 - Lighthouse
 - PWA
@@ -35,35 +35,24 @@ https://github.com/user-attachments/assets/3a736e67-f060-45bf-861e-a51e59a06b10
 
 ## <a name="quick-start">🤸 Quick Start</a>
 
-Follow these steps to set up the project locally on your machine.
-
-**Prerequisites**
-
-Make sure you have the following installed on your machine:
-
-- [Git](https://git-scm.com/)
-- [Node.js](https://nodejs.org/en)
-- [npm](https://www.npmjs.com/) (Node Package Manager)
-
-**Cloning the Repository**
+**Prerequisites:** [Git](https://git-scm.com/) and [Node.js](https://nodejs.org/en) 20.19 or newer.
 
 ```bash
-https://github.com/gmells/Weather_App.git
+git clone https://github.com/gmells/Weather_App.git
 cd Weather_App
-```
-
-**Installation**
-
-Install the project dependencies using npm:
-
-```bash
 npm install
-```
-
-**Running the Project**
-
-```bash
+cp .env.example .env.local   # add your OpenWeather API key
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173) in your browser to view the project.
+Open [http://localhost:5173](http://localhost:5173). Get a free API key at [openweathermap.org](https://home.openweathermap.org/api_keys) and set `VITE_OPENWEATHER_API_KEY` in `.env.local`. Without a key the app loads and tells you the key is missing.
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Dev server (no service worker) |
+| `npm run build` | Production build to `dist/` |
+| `npm run preview` | Serve the build, with the service worker, to try the PWA install and offline page |
+| `npm test` | Unit tests (Vitest + Testing Library) |
+| `npm run lint` | ESLint |
+
+**Offline:** the service worker caches the app shell. Offline, the app still opens, and pages that are not cached fall back to `offline.html`. Weather data always needs a connection.

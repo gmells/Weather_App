@@ -8,7 +8,7 @@ html, body, #root {
 }
 
 .main-container {
-    background: linear-gradient( rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.418) ), url('https://w0.peakpx.com/wallpaper/155/958/HD-wallpaper-desert-and-ocean-tree-water-desert-ocean.jpg');
+    background: linear-gradient( rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.418) ), url('/images/bg.jpg');
     background-size: cover;
     background-position: center;
 }
@@ -91,4 +91,15 @@ p {
     .city {
         padding: 40px 20%;
     }
+}
+.status {
+    color: #fff;
+    font-size: 1.1em;
+    margin: 0 0 1em;
+}
+
+.status.error {
+    background: rgba(200, 40, 40, 0.85);
+    padding: 10px 20px;
+    border-radius: 12px;
 }
